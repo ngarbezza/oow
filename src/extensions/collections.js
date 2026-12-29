@@ -27,6 +27,10 @@ const Collection = {
       return !this.any(elem => !predicate(elem));
     },
 
+    none(predicate) {
+      return !this.any(predicate);
+    },
+
     includesAllOf(collection) {
       return collection.all(elem => this.includes(elem));
     },

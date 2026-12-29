@@ -66,6 +66,7 @@ listed [here](https://endoflife.date/nodejs))
 |                             |                   | `notEmpty()`                 | returns if the collection is not empty                                                                              |
 |                             |                   | `any(condition)`             | returns `true` if any element matches the given condition                                                           |
 |                             |                   | `all(condition)`             | returns `true` if all elements match the given condition                                                            |
+|                             |                   | `none(condition)`            | returns `true` if no element matches the given condition                                                            |
 |                             |                   | `includesAllOf(collection)`  | returns `true` if the collection includes all the elements from the argument                                        |
 |                             |                   | `count(condition)`           | returns how many elements match the given condition                                                                 |
 |                             |                   | `atRandom()`                 | returns a random element                                                                                            |
