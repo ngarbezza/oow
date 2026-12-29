@@ -64,6 +64,22 @@ suite('messages added to Array, String and Set', () => {
     assert.isFalse('aaah'.all(letter => letter === 'a'));
     assert.isFalse(new Set([9, 7, 5]).all(num => num > 7));
   });
+  // none
+  test('none is true when no element matches', () => {
+    assert.isTrue([1, 2, 3].none(num => num > 3));
+    assert.isTrue('hola'.none(letter => letter === 'w'));
+    assert.isTrue(new Set([1, 2, 3]).none(num => num < 0));
+  });
+  test('none is false when an element matches', () => {
+    assert.isFalse([1, 2, 3].none(num => num === 2));
+    assert.isFalse('hola'.none(letter => letter.match(/[aeiou]/)));
+    assert.isFalse(new Set([1, 2, 3]).none(num => num > 2));
+  });
+  test('none is true for empty collections', () => {
+    assert.isTrue([].none(_ => true));
+    assert.isTrue(''.none(_ => true));
+    assert.isTrue(new Set().none(_ => true));
+  });
   // equals
   test('arrays are equal if they have the same elements in the same order', () => {
     assert.areEqual([], [], 'equals');
